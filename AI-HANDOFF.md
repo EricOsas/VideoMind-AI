@@ -5,9 +5,10 @@
 ## 2026-12-16 — Standardized video-learning engine (local + GitHub)
 - Goal: engine is no longer code-copy-only. It ingests one or more videos (YouTube URLs or uploads), reads frames/scenes/OCR/captions/audio/transcript, reconstructs visible code, and synthesizes a goal-driven learning report + derived artifacts (e.g. Python strategy recreation).
 - New/changed: `app/analyzer.py` vision prompt now returns `observations` + `scenes` (description, on-screen text, concepts, actions); `synthesize_learning()` chunks long evidence then returns JSON learning report; `app/pipeline.py` reusable multi-source pipeline with automatic workdir cleanup; `app/cli.py` headless CLI; `app/main.py` v0.5.0 with goal/multi-URL/multi-upload, CORS, optional `API_TOKEN`, `/api/capabilities`, `DELETE /api/jobs/{id}`; `app/media.py` optional `faster-whisper` audio transcription; `app/timeline.py` learning report + `derived/` artifacts; `static/index.html` goal + multi-source UI; `Dockerfile`, `.dockerignore`, updated `.env.example`, `README.md`, `RUNNING.md`, `WEBSITE-AGENT-PROMPT.md`.
-- Tests: `./.venv/Scripts/python.exe -m pytest tests -q` → 22 passed (before pipeline test added; rerun after).
+- Tests: `./.venv/Scripts/python.exe -m pytest tests -q` → 23 passed, 1 warning (Starlette TestClient deprecation).
 - Cleanup: old job temp files removed from `data/jobs`; `data/job_start.txt`, `data/server.log`, `data/upload_result.txt` removed; per-job temp workdir auto-cleaned (`CLEANUP_WORKDIR=true`); `DELETE /api/jobs/{id}` removes job record/workdir/outputs.
-- Next action: commit + push to `https://github.com/EricOsas/VideoMind-AI` `main`; use `WEBSITE-AGENT-PROMPT.md` with the website agent.
+- Committed and pushed to `https://github.com/EricOsas/VideoMind-AI` `main` (`04b720b`). New OpenCode session `ses_vmengine20261216x9k2m4p7qz` ("VideoMind AI — video learning engine") created in this repo for non-X9 work.
+- Next action: use `WEBSITE-AGENT-PROMPT.md` with the website agent; run a real video end-to-end when API quota allows.
 
 ## 2026-11-20 — Session reconstructed state (verified)
 
