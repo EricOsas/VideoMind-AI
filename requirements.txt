@@ -7,3 +7,6 @@ Pillow>=10,<13
 pytesseract>=0.3.13,<1
 yt-dlp>=2025.1.15
 curl-cffi>=0.7
+
+# Optional local audio transcription when a video has no captions:
+# faster-whisper>=1.0

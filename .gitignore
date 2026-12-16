@@ -8,5 +8,9 @@ data/jobs/*
 !data/jobs/.gitkeep
 data/outputs/*
 !data/outputs/.gitkeep
+data/uploads/*
+!data/uploads/.gitkeep
+data/*.txt
+data/*.log
 
 .env.bak-*

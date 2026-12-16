@@ -45,6 +45,19 @@ def extract_scene_frames(video:Path,out:Path,threshold:float=.25,start:float=0,e
  pts=[float(x) for x in re.findall(r'pts_time:([0-9]+(?:\.[0-9]+)?)',p.stderr)]
  files=sorted(out.glob('scene-*.jpg'))
  return [{'timestamp':start+(pts[i] if i<len(pts) else 0),'label':format_time(start+(pts[i] if i<len(pts) else 0)),'path':str(f),'kind':'scene_change','scene_threshold':threshold} for i,f in enumerate(files)]
+def extract_audio(video:Path,out:Path,start:float=0,end:float|None=None)->Path:
+ out.parent.mkdir(parents=True,exist_ok=True)
+ run(['ffmpeg','-hide_banner','-loglevel','error',*_range_args(start,end),'-i',str(video),'-vn','-ac','1','-ar','16000',str(out),'-y'])
+ return out
+def transcribe_audio(wav:Path,model_name:str='base')->list[dict[str,Any]]:
+ """Optional local transcription via faster-whisper. Returns [] when not installed."""
+ try:
+  from faster_whisper import WhisperModel
+ except ImportError:
+  return []
+ model=WhisperModel(model_name,device='cpu',compute_type='int8')
+ segments,_=model.transcribe(str(wav),vad_filter=True)
+ return [{'start':float(s.start),'end':float(s.end),'text':s.text.strip()} for s in segments if s.text and s.text.strip()]
 def select_changed_frames(frames:list[dict[str,Any]],threshold:float=1.5)->list[dict[str,Any]]:
  if len(frames)<=2:return frames
  from PIL import Image,ImageChops,ImageStat,ImageFilter
